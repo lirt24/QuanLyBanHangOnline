@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="QuanLySanPham">
+  <DataContextMoniker Name="/QuanLySanPhamDataContext" />
+  <nestedChildShapes>
+    <classShape Id="c1e36c8c-7252-4838-aacf-ff42389209bf" absoluteBounds="3.125, 4.125, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/QuanLySanPhamDataContext/tbSANPHAM" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9638dfb8-8922-4f5d-bd05-175a167ae0fd" absoluteBounds="3.14, 4.585, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="3fd63905-5ca7-4955-a74b-4cb127383013" absoluteBounds="6.625, 3.375, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/QuanLySanPhamDataContext/tbKHANHHANG" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a4a79c64-6c38-4847-bb7f-d155be18d854" absoluteBounds="6.6400000000000006, 3.835, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2c7ddb63-e576-43e5-9d94-70333fc48fa3" absoluteBounds="5.375, 6.625, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/QuanLySanPhamDataContext/tbHOADON" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f85955ed-f282-49d3-8282-ac5e5e7203c3" absoluteBounds="5.3900000000000006, 7.085, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(7 : 5.72280110677083); (7 : 6.625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QuanLySanPhamDataContext/tbKHANHHANG/tbKHANHHANG_tbHOADON" />
+      <nodes>
+        <classShapeMoniker Id="3fd63905-5ca7-4955-a74b-4cb127383013" />
+        <classShapeMoniker Id="2c7ddb63-e576-43e5-9d94-70333fc48fa3" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="819237c3-af21-4aeb-862f-b93ff914f86c" absoluteBounds="5.375, 0.625, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/QuanLySanPhamDataContext/tbDANHMUC" />
+      <nestedChildShapes>
+        <elementListCompartment Id="44d7c0f0-3bc0-429f-80e9-465ee8669090" absoluteBounds="5.3900000000000006, 1.085, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.96875 : 2.20359537760417); (5.96875 : 6.032900390625); (5.125 : 6.032900390625)]" manuallyRouted="true" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QuanLySanPhamDataContext/tbDANHMUC/tbDANHMUC_tbSANPHAM" />
+      <nodes>
+        <classShapeMoniker Id="819237c3-af21-4aeb-862f-b93ff914f86c" />
+        <classShapeMoniker Id="c1e36c8c-7252-4838-aacf-ff42389209bf" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="be29140d-065f-4a77-831a-2426ce550bf1" absoluteBounds="1, 0.625, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/QuanLySanPhamDataContext/tbCHITIETHOADON" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ebf7ce55-e863-4991-8fd0-716adaf6cea6" absoluteBounds="1.0150000000000001, 1.085, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.375 : 7.41429768880208); (2 : 7.41429768880208); (2 : 2.39589680989583)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QuanLySanPhamDataContext/tbHOADON/tbHOADON_tbCHITIETHOADON" />
+      <nodes>
+        <classShapeMoniker Id="2c7ddb63-e576-43e5-9d94-70333fc48fa3" />
+        <classShapeMoniker Id="be29140d-065f-4a77-831a-2426ce550bf1" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.125 : 4.125); (4.125 : 1.51044840494792); (3 : 1.51044840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QuanLySanPhamDataContext/tbSANPHAM/tbSANPHAM_tbCHITIETHOADON" />
+      <nodes>
+        <classShapeMoniker Id="c1e36c8c-7252-4838-aacf-ff42389209bf" />
+        <classShapeMoniker Id="be29140d-065f-4a77-831a-2426ce550bf1" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

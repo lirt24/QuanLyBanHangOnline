@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="dbQUANLYBANHANG" Class="QuanLySanPhamDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.tbSANPHAM" Member="tbSANPHAMs">
+    <Type Name="tbSANPHAM">
+      <Column Name="MASANPHAM" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TENSANPHAM" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="DONGIA" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="SOLUONG" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="HINHANH" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="MOTA" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="MADANHMUC" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="tbSANPHAM_tbCHITIETHOADON" Member="tbCHITIETHOADONs" ThisKey="MASANPHAM" OtherKey="MASANPHAM" Type="tbCHITIETHOADON" />
+      <Association Name="tbDANHMUC_tbSANPHAM" Member="tbDANHMUC" ThisKey="MADANHMUC" OtherKey="MADANHMUC" Type="tbDANHMUC" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbKHANHHANG" Member="tbKHANHHANGs">
+    <Type Name="tbKHANHHANG">
+      <Column Name="MAKHACHHANG" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="HOTEN" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="NGAYSINH" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="GIOITINH" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
+      <Column Name="EMAIL" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="DIACHI" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="TAIKHOAN" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="MATKHAU" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="tbKHANHHANG_tbHOADON" Member="tbHOADONs" ThisKey="MAKHACHHANG" OtherKey="MAKHACHHANG" Type="tbHOADON" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbHOADON" Member="tbHOADONs">
+    <Type Name="tbHOADON">
+      <Column Name="MAHOADON" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="MAKHACHHANG" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="NGAY" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TONGTIEN" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Association Name="tbHOADON_tbCHITIETHOADON" Member="tbCHITIETHOADONs" ThisKey="MAHOADON" OtherKey="MAHOADON" Type="tbCHITIETHOADON" />
+      <Association Name="tbKHANHHANG_tbHOADON" Member="tbKHANHHANG" ThisKey="MAKHACHHANG" OtherKey="MAKHACHHANG" Type="tbKHANHHANG" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbDANHMUC" Member="tbDANHMUCs">
+    <Type Name="tbDANHMUC">
+      <Column Name="MADANHMUC" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TENDANHMUC" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="DANHMUCCHA" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MOTA" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Association Name="tbDANHMUC_tbSANPHAM" Member="tbSANPHAMs" ThisKey="MADANHMUC" OtherKey="MADANHMUC" Type="tbSANPHAM" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tbCHITIETHOADON" Member="tbCHITIETHOADONs">
+    <Type Name="tbCHITIETHOADON">
+      <Column Name="MACHITIET" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="MASANPHAM" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SOLUONG" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="DONGIA" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="MAHOADON" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="tbHOADON_tbCHITIETHOADON" Member="tbHOADON" ThisKey="MAHOADON" OtherKey="MAHOADON" Type="tbHOADON" IsForeignKey="true" />
+      <Association Name="tbSANPHAM_tbCHITIETHOADON" Member="tbSANPHAM" ThisKey="MASANPHAM" OtherKey="MASANPHAM" Type="tbSANPHAM" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>

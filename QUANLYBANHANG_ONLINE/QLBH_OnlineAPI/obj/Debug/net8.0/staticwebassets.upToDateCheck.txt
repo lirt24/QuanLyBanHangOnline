@@ -1,0 +1,15 @@
+wwwroot\admin.html
+wwwroot\admin\assets\css\admin.css
+wwwroot\admin\assets\js\admin-fixed.js
+wwwroot\admin\assets\js\admin-simple.js
+wwwroot\admin\assets\js\admin.js
+wwwroot\admin\dashboard.html
+wwwroot\admin\login.html
+wwwroot\error.html
+wwwroot\index.html
+wwwroot\login.html
+wwwroot\register.html
+wwwroot\shop.html
+wwwroot\test-admin-api.html
+wwwroot\test-api.html
+wwwroot\admin\test-login.html

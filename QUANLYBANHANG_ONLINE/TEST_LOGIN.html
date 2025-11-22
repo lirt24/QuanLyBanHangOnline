@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Login API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Test Login API</h1>
+        
+        <div class="form-group">
+            <label>API URL:</label>
+            <input type="text" id="apiUrl" value="https://localhost:7007/api/Auth/Login">
+        </div>
+        
+        <div class="form-group">
+            <label>Username:</label>
+            <input type="text" id="username" value="admin">
+        </div>
+        
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="password" value="123456">
+        </div>
+        
+        <button onclick="testLogin()">🚀 Test Login</button>
+        <button onclick="testCreateAdmin()" style="background: #28a745;">➕ Create Admin</button>
+        <button onclick="clearResult()" style="background: #6c757d;">🗑️ Clear</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function testLogin() {
+            const apiUrl = document.getElementById('apiUrl').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            showResult('⏳ Đang gửi request...', 'info');
+            
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult(
+                        '✅ ĐĂNG NHẬP THÀNH CÔNG!\n\n' +
+                        'Response:\n' +
+                        JSON.stringify(data, null, 2) +
+                        '\n\n' +
+                        '📋 Thông tin:\n' +
+                        `Username: ${data.user.username}\n` +
+                        `Role: ${data.user.role}\n` +
+                        `Type: ${data.user.type || 'N/A'}\n` +
+                        `Token: ${data.token.substring(0, 50)}...\n\n` +
+                        '🎯 Kiểm tra quyền admin:\n' +
+                        `username === 'admin': ${data.user.username === 'admin'}\n` +
+                        `role === 'Admin': ${data.user.role === 'Admin'}\n` +
+                        `type === 'Admin': ${data.user.type === 'Admin'}\n\n` +
+                        `✅ Có quyền admin: ${data.user.username === 'admin' || data.user.role === 'Admin' || data.user.type === 'Admin'}`
+                        ,
+                        'success'
+                    );
+                } else {
+                    showResult(
+                        '❌ ĐĂNG NHẬP THẤT BẠI!\n\n' +
+                        `Status: ${response.status}\n` +
+                        'Response:\n' +
+                        JSON.stringify(data, null, 2),
+                        'error'
+                    );
+                }
+            } catch (error) {
+                showResult(
+                    '❌ LỖI KẾT NỐI!\n\n' +
+                    `Error: ${error.message}\n\n` +
+                    '💡 Kiểm tra:\n' +
+                    '1. API có đang chạy không?\n' +
+                    '2. URL có đúng không?\n' +
+                    '3. CORS có được cấu hình không?',
+                    'error'
+                );
+            }
+        }
+        
+        async function testCreateAdmin() {
+            const baseUrl = document.getElementById('apiUrl').value.replace('/api/Auth/Login', '');
+            const createAdminUrl = baseUrl + '/api/Auth/CreateAdmin';
+            
+            showResult('⏳ Đang tạo tài khoản admin...', 'info');
+            
+            try {
+                const response = await fetch(createAdminUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult(
+                        '✅ TẠO ADMIN THÀNH CÔNG!\n\n' +
+                        'Response:\n' +
+                        JSON.stringify(data, null, 2) +
+                        '\n\n' +
+                        '🔑 Thông tin đăng nhập:\n' +
+                        `Username: ${data.username || 'admin'}\n` +
+                        `Password: ${data.password || '123456'}\n\n` +
+                        '💡 Bây giờ bạn có thể đăng nhập!',
+                        'success'
+                    );
+                } else {
+                    showResult(
+                        '⚠️ RESPONSE:\n\n' +
+                        `Status: ${response.status}\n` +
+                        JSON.stringify(data, null, 2),
+                        'info'
+                    );
+                }
+            } catch (error) {
+                showResult(
+                    '❌ LỖI!\n\n' +
+                    `Error: ${error.message}`,
+                    'error'
+                );
+            }
+        }
+        
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = 'result ' + type;
+            resultDiv.textContent = message;
+        }
+        
+        function clearResult() {
+            document.getElementById('result').innerHTML = '';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+@QLBH_OnlineAPI_HostAddress = https://localhost:7007
+
+GET {{QLBH_OnlineAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+@madanhmuc=0
+GET {{QLBH_OnlineAPI_HostAddress}}/api/sanphams/TheoDanhMuc/{{madanhmuc}}
+
+###

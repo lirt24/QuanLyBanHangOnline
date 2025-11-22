@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - QLBH Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 5px 10px;
+            transition: all 0.3s;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            transform: translateX(5px);
+        }
+        .main-content {
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .btn-custom {
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: #667eea !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-store"></i> QLBH Admin Dashboard
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" onclick="showDashboard()">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showProducts()">
+                                <i class="fas fa-box"></i> Sản phẩm
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showCustomers()">
+                                <i class="fas fa-users"></i> Khách hàng
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showOrders()">
+                                <i class="fas fa-shopping-cart"></i> Đơn hàng
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showCategories()">
+                                <i class="fas fa-tags"></i> Danh mục
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 main-content">
+                <div class="container-fluid py-4">
+                    
+                    <!-- Dashboard Section -->
+                    <div id="dashboard-section">
+                        <h2 class="mb-4">Dashboard Tổng quan</h2>
+                        
+                        <!-- Stats Cards -->
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="card stat-card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-box fa-2x mb-2"></i>
+                                        <h4 id="total-products">0</h4>
+                                        <p>Sản phẩm</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card stat-card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-users fa-2x mb-2"></i>
+                                        <h4 id="total-customers">0</h4>
+                                        <p>Khách hàng</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card stat-card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-shopping-cart fa-2x mb-2"></i>
+                                        <h4 id="total-orders">0</h4>
+                                        <p>Đơn hàng</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card stat-card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-dollar-sign fa-2x mb-2"></i>
+                                        <h4 id="total-revenue">0đ</h4>
+                                        <p>Doanh thu</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Section -->
+                    <div id="products-section" style="display: none;">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Quản lý Sản phẩm</h2>
+                            <button class="btn btn-primary btn-custom" onclick="showAddProductModal()">
+                                <i class="fas fa-plus"></i> Thêm sản phẩm
+                            </button>
+                        </div>
+                        
+                        <div class="table-container">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Tên sản phẩm</th>
+                                            <th>Danh mục</th>
+                                            <th>Giá</th>
+                                            <th>Số lượng</th>
+                                            <th>Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="products-table-body">
+                                        <!-- Products will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers Section -->
+                    <div id="customers-section" style="display: none;">
+                        <h2 class="mb-4">Quản lý Khách hàng</h2>
+                        
+                        <div class="table-container">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Họ tên</th>
+                                            <th>Email</th>
+                                            <th>Tài khoản</th>
+                                            <th>Giới tính</th>
+                                            <th>Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="customers-table-body">
+                                        <!-- Customers will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Section -->
+                    <div id="orders-section" style="display: none;">
+                        <h2 class="mb-4">Quản lý Đơn hàng</h2>
+                        
+                        <div class="table-container">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Khách hàng</th>
+                                            <th>Ngày đặt</th>
+                                            <th>Tổng tiền</th>
+                                            <th>Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="orders-table-body">
+                                        <!-- Orders will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Categories Section -->
+                    <div id="categories-section" style="display: none;">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Quản lý Danh mục</h2>
+                            <button class="btn btn-primary btn-custom" onclick="showAddCategoryModal()">
+                                <i class="fas fa-plus"></i> Thêm danh mục
+                            </button>
+                        </div>
+                        
+                        <div class="table-container">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Tên danh mục</th>
+                                            <th>Mô tả</th>
+                                            <th>Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="categories-table-body">
+                                        <!-- Categories will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE = window.location.origin;
+        let authToken = localStorage.getItem('adminToken');
+
+        // Navigation functions
+        function showDashboard() {
+            hideAllSections();
+            document.getElementById('dashboard-section').style.display = 'block';
+            setActiveNav(0);
+            loadDashboardStats();
+        }
+
+        function showProducts() {
+            hideAllSections();
+            document.getElementById('products-section').style.display = 'block';
+            setActiveNav(1);
+            loadProducts();
+        }
+
+        function showCustomers() {
+            hideAllSections();
+            document.getElementById('customers-section').style.display = 'block';
+            setActiveNav(2);
+            loadCustomers();
+        }
+
+        function showOrders() {
+            hideAllSections();
+            document.getElementById('orders-section').style.display = 'block';
+            setActiveNav(3);
+            loadOrders();
+        }
+
+        function showCategories() {
+            hideAllSections();
+            document.getElementById('categories-section').style.display = 'block';
+            setActiveNav(4);
+            loadCategories();
+        }
+
+        function hideAllSections() {
+            const sections = ['dashboard-section', 'products-section', 'customers-section', 'orders-section', 'categories-section'];
+            sections.forEach(section => {
+                document.getElementById(section).style.display = 'none';
+            });
+        }
+
+        function setActiveNav(index) {
+            const navLinks = document.querySelectorAll('.sidebar .nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            navLinks[index].classList.add('active');
+        }
+
+        // API functions
+        async function apiCall(endpoint, options = {}) {
+            const defaultOptions = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(authToken && { 'Authorization': `Bearer ${authToken}` })
+                }
+            };
+
+            const response = await fetch(`${API_BASE}${endpoint}`, {
+                ...defaultOptions,
+                ...options,
+                headers: { ...defaultOptions.headers, ...options.headers }
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            return response.json();
+        }
+
+        // Dashboard functions
+        async function loadDashboardStats() {
+            try {
+                const [products, customers, orders] = await Promise.all([
+                    apiCall('/api/SanPhams'),
+                    apiCall('/api/KhachHangs'),
+                    apiCall('/api/HoaDons')
+                ]);
+
+                document.getElementById('total-products').textContent = products.length;
+                document.getElementById('total-customers').textContent = customers.length;
+                document.getElementById('total-orders').textContent = orders.length;
+
+                const totalRevenue = orders.reduce((sum, order) => sum + (order.tongtien || 0), 0);
+                document.getElementById('total-revenue').textContent = 
+                    new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(totalRevenue);
+            } catch (error) {
+                console.error('Error loading dashboard stats:', error);
+            }
+        }
+
+        // Products functions
+        async function loadProducts() {
+            try {
+                const products = await apiCall('/api/SanPhams');
+                const tbody = document.getElementById('products-table-body');
+                
+                tbody.innerHTML = products.map(product => `
+                    <tr>
+                        <td>${product.masanpham}</td>
+                        <td>${product.tensanpham || 'N/A'}</td>
+                        <td>${product.madanhmucNavigation?.tendanhmuc || 'N/A'}</td>
+                        <td>${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(product.dongia || 0)}</td>
+                        <td>${product.soluong || 0}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="editProduct(${product.masanpham})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(${product.masanpham})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading products:', error);
+                alert('Lỗi khi tải danh sách sản phẩm');
+            }
+        }
+
+        // Customers functions
+        async function loadCustomers() {
+            try {
+                const customers = await apiCall('/api/KhachHangs');
+                const tbody = document.getElementById('customers-table-body');
+                
+                tbody.innerHTML = customers.map(customer => `
+                    <tr>
+                        <td>${customer.makhachhang}</td>
+                        <td>${customer.hoten || 'N/A'}</td>
+                        <td>${customer.email || 'N/A'}</td>
+                        <td>${customer.taikhoan || 'N/A'}</td>
+                        <td>${customer.gioitinh || 'N/A'}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="editCustomer(${customer.makhachhang})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteCustomer(${customer.makhachhang})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading customers:', error);
+                alert('Lỗi khi tải danh sách khách hàng');
+            }
+        }
+
+        // Orders functions
+        async function loadOrders() {
+            try {
+                const orders = await apiCall('/api/HoaDons');
+                const tbody = document.getElementById('orders-table-body');
+                
+                tbody.innerHTML = orders.map(order => `
+                    <tr>
+                        <td>${order.mahoadon}</td>
+                        <td>${order.makhachhangNavigation?.hoten || 'N/A'}</td>
+                        <td>${new Date(order.ngay).toLocaleDateString('vi-VN')}</td>
+                        <td>${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(order.tongtien || 0)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-info" onclick="viewOrderDetails(${order.mahoadon})">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteOrder(${order.mahoadon})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                alert('Lỗi khi tải danh sách đơn hàng');
+            }
+        }
+
+        // Categories functions
+        async function loadCategories() {
+            try {
+                const categories = await apiCall('/api/DanhMucs');
+                const tbody = document.getElementById('categories-table-body');
+                
+                tbody.innerHTML = categories.map(category => `
+                    <tr>
+                        <td>${category.madanhmuc}</td>
+                        <td>${category.tendanhmuc || 'N/A'}</td>
+                        <td>${category.mota || 'N/A'}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="editCategory(${category.madanhmuc})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteCategory(${category.madanhmuc})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                alert('Lỗi khi tải danh sách danh mục');
+            }
+        }
+
+        // Placeholder functions for CRUD operations
+        function editProduct(id) { alert('Chức năng sửa sản phẩm đang phát triển'); }
+        function deleteProduct(id) { alert('Chức năng xóa sản phẩm đang phát triển'); }
+        function editCustomer(id) { alert('Chức năng sửa khách hàng đang phát triển'); }
+        function deleteCustomer(id) { alert('Chức năng xóa khách hàng đang phát triển'); }
+        function viewOrderDetails(id) { alert('Chức năng xem chi tiết đơn hàng đang phát triển'); }
+        function deleteOrder(id) { alert('Chức năng xóa đơn hàng đang phát triển'); }
+        function editCategory(id) { alert('Chức năng sửa danh mục đang phát triển'); }
+        function deleteCategory(id) { alert('Chức năng xóa danh mục đang phát triển'); }
+        function showAddProductModal() { alert('Chức năng thêm sản phẩm đang phát triển'); }
+        function showAddCategoryModal() { alert('Chức năng thêm danh mục đang phát triển'); }
+
+        function logout() {
+            localStorage.removeItem('adminToken');
+            window.location.href = '/';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showDashboard();
+        });
+    </script>
+</body>
+</html>

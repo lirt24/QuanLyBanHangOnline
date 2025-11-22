@@ -1,0 +1,181 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Controllers\\AdminController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QLBH_OnlineAPI\\Controllers\\AdminController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Services\\IOrderApiService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QLBH_OnlineAPI\\Services\\IOrderApiService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Models\\DTOs\\AuthDTOs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QLBH_OnlineAPI\\Models\\DTOs\\AuthDTOs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Services\\ProductApiService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QLBH_OnlineAPI\\Services\\ProductApiService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Services\\IProductApiService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QLBH_OnlineAPI\\Services\\IProductApiService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Services\\OrderApiService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QLBH_OnlineAPI\\Services\\OrderApiService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\ARCHITECTURE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QLBH_OnlineAPI\\ARCHITECTURE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Properties\\launchSettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QLBH_OnlineAPI\\Properties\\launchSettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QUANLYBANHANG_ONLINE\\DANHSACHSANPHAM.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:QUANLYBANHANG_ONLINE\\DANHSACHSANPHAM.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "QLBH_OnlineAPI\\Controllers\\AdminController.cs",
+              "ToolTip": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "QLBH_OnlineAPI\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T20:40:11.832Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AuthDTOs.cs",
+              "DocumentMoniker": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Models\\DTOs\\AuthDTOs.cs",
+              "RelativeDocumentMoniker": "QLBH_OnlineAPI\\Models\\DTOs\\AuthDTOs.cs",
+              "ToolTip": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Models\\DTOs\\AuthDTOs.cs",
+              "RelativeToolTip": "QLBH_OnlineAPI\\Models\\DTOs\\AuthDTOs.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T19:17:14.842Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IOrderApiService.cs",
+              "DocumentMoniker": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Services\\IOrderApiService.cs",
+              "RelativeDocumentMoniker": "QLBH_OnlineAPI\\Services\\IOrderApiService.cs",
+              "ToolTip": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Services\\IOrderApiService.cs",
+              "RelativeToolTip": "QLBH_OnlineAPI\\Services\\IOrderApiService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T19:16:56.594Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IProductApiService.cs",
+              "DocumentMoniker": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Services\\IProductApiService.cs",
+              "RelativeDocumentMoniker": "QLBH_OnlineAPI\\Services\\IProductApiService.cs",
+              "ToolTip": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Services\\IProductApiService.cs",
+              "RelativeToolTip": "QLBH_OnlineAPI\\Services\\IProductApiService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T19:16:53.33Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "OrderApiService.cs",
+              "DocumentMoniker": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Services\\OrderApiService.cs",
+              "RelativeDocumentMoniker": "QLBH_OnlineAPI\\Services\\OrderApiService.cs",
+              "ToolTip": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Services\\OrderApiService.cs",
+              "RelativeToolTip": "QLBH_OnlineAPI\\Services\\OrderApiService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T19:16:32.872Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ProductApiService.cs",
+              "DocumentMoniker": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Services\\ProductApiService.cs",
+              "RelativeDocumentMoniker": "QLBH_OnlineAPI\\Services\\ProductApiService.cs",
+              "ToolTip": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Services\\ProductApiService.cs",
+              "RelativeToolTip": "QLBH_OnlineAPI\\Services\\ProductApiService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T19:16:27.229Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ARCHITECTURE.md",
+              "DocumentMoniker": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\ARCHITECTURE.md",
+              "RelativeDocumentMoniker": "QLBH_OnlineAPI\\ARCHITECTURE.md",
+              "ToolTip": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\ARCHITECTURE.md",
+              "RelativeToolTip": "QLBH_OnlineAPI\\ARCHITECTURE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-11-19T19:16:13.667Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "QLBH_OnlineAPI\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\Properties\\launchSettings.json",
+              "RelativeToolTip": "QLBH_OnlineAPI\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-19T19:12:13.062Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "DANHSACHSANPHAM.aspx",
+              "DocumentMoniker": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QUANLYBANHANG_ONLINE\\DANHSACHSANPHAM.aspx",
+              "RelativeDocumentMoniker": "QUANLYBANHANG_ONLINE\\DANHSACHSANPHAM.aspx",
+              "ToolTip": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QUANLYBANHANG_ONLINE\\DANHSACHSANPHAM.aspx",
+              "RelativeToolTip": "QUANLYBANHANG_ONLINE\\DANHSACHSANPHAM.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-10-14T12:56:51.887Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
