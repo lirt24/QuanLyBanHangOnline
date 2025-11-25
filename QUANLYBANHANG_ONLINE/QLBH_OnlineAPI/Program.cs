@@ -1,12 +1,16 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt; // <--- THÊM DÒNG NÀY
 using Microsoft.OpenApi.Models;
 using QLBH_OnlineAPI.Models;
 using QLBH_OnlineAPI.Services;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Dòng này giúp giữ nguyên tên claim là "role" thay vì bị đổi thành URL dài
+JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
 
 // 1. Thêm dịch vụ CORS
 builder.Services.AddCors(options =>
@@ -135,7 +139,7 @@ app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "QLBH Online API v1");
-    c.RoutePrefix = "swagger"; // URL: /swagger (trang mặc định)
+    c.RoutePrefix = "swagger";
     c.DocumentTitle = "QLBH Online API Documentation";
 });
 

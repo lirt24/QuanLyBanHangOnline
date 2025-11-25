@@ -1,3 +1,0 @@
-D:\WorkSpace\QUANLYBANHANG_ONLINE\QLBH_OnlineAPI\wwwroot\error.html
-D:\WorkSpace\QUANLYBANHANG_ONLINE\QLBH_OnlineAPI\wwwroot\test-admin-api.html
-D:\WorkSpace\QUANLYBANHANG_ONLINE\QLBH_OnlineAPI\wwwroot\test-api.html

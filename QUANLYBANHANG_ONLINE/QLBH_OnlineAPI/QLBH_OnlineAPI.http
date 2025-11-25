@@ -9,3 +9,8 @@ Accept: application/json
 GET {{QLBH_OnlineAPI_HostAddress}}/api/sanphams/TheoDanhMuc/{{madanhmuc}}
 
 ###
+
+POST {{QLBH_OnlineAPI_HostAddress}}/api/auth/CreateAdmin
+Authorization: {{$apiKey}}
+
+###

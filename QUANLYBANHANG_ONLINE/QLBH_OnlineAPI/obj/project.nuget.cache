@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "K17U4QrDp1k=",
+  "dgSpecHash": "AwPw0AMo1nA=",
   "success": true,
-  "projectFilePath": "D:\\WorkSpace\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\QLBH_OnlineAPI.csproj",
+  "projectFilePath": "C:\\Users\\LEGION\\Documents\\QuanLyBanHangOnline\\QUANLYBANHANG_ONLINE\\QLBH_OnlineAPI\\QLBH_OnlineAPI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\LEGION\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\LEGION\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

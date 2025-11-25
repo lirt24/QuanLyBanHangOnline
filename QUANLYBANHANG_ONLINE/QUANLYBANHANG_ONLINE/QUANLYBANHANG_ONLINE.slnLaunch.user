@@ -9,10 +9,6 @@
       {
         "Path": "..\\QLBH_OnlineAPI\\QLBH_OnlineAPI.csproj",
         "Action": "Start"
-      },
-      {
-        "Path": "QUANLYBANHANG_ONLINE.csproj",
-        "Action": "Start"
       }
     ]
   }
